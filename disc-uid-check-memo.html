@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ゼンゼロ ドライバディスク診断メモ | UIDで装備を見るときの注意点</title>
+<meta name="description" content="ゼンレスゾーンゼロ（ゼンゼロ）のドライバディスクをUIDから診断するとき、何が見えて何が見えないかを整理したメモ。展柜（キャラ詳細表示）の設定と、主ステータス・サブステータスの見方をまとめています。">
+<style>
+:root{--fg:#1a1a1a;--mut:#5a6472;--line:#e3e7ee;--bg:#fff;--accent:#2b6cb0}
+@media(prefers-color-scheme:dark){:root{--fg:#e8eaed;--mut:#9aa4b2;--line:#2a2f38;--bg:#14171c;--accent:#7ab3ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:26px;line-height:1.4;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 28px}
+h2{font-size:18px;margin:32px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 8px}
+ul,ol{padding-left:1.3em}li{margin:.35em 0}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>ゼンゼロ ドライバディスク診断メモ</h1>
+<p class="lead">ドライバディスクを UID から読み取って見るとき、いったい何が見えて、何が見えないのか。実際に手を動かす前に把握しておきたい 3 点をまとめたメモです。</p>
+
+<h2>読み取れるのは「展柜に並べたキャラ」だけ</h2>
+<p>ゼンゼロのプロフィールには展柜（キャラクター詳細表示）があり、そこに並べたキャラは装備中のドライバディスク 6 枚と音動機が公開されます。UID を使った読み取りが見ているのはここです。展柜に入れていないキャラはこの経路では読めません。</p>
+<ul>
+<li>展柜にキャラを並べて公開しているか、先に確認する</li>
+<li>読めるのは「いま装備している 6 枚」だけ。手持ちの予備ディスクは対象外</li>
+<li>展柜に入れていないキャラは、ツール側の手入力で同じ診断に回せる</li>
+</ul>
+
+<h2>主ステータス → サブステータス の順に見る</h2>
+<p>ディスク 1 枚の価値は、主ステータスがキャラの方向を向いているかで大きく変わります。サブが良くても、主ステータスが噛み合っていなければ作り直しの対象です。診断結果も、まず位置ごとの主ステータスを見て、そのあと効いているサブが何本あるかを数える順番で読むと判断がぶれません。</p>
+<table>
+<tr><th>見る順番</th><th>確認すること</th></tr>
+<tr><td>1. セット構成</td><td>6 枚が 4＋2 になっていて、2 セット効果が発動しているか</td></tr>
+<tr><td>2. 主ステータス</td><td>キャラの役割に合っているか（1 枚ごと）</td></tr>
+<tr><td>3. サブステータス</td><td>効く種類が何本入っているか</td></tr>
+<tr><td>4. 作り直す位置</td><td>取り返せる余地がいちばん大きい 1 か所から手を付ける</td></tr>
+</table>
+
+<h2>目標値は公式の数字ではない</h2>
+<p>ゲームはドライバディスクの採点式も、キャラごとの目標パネルも公開していません。ツールが出す「到達目標」は非公式の目安です。数字の作り方（コミュニティの卒業ラインと計算エンジンの理論値）を確認したうえで、目安として使ってください。ゼンゼロのドライバディスクは、セット効果の全文と厳選の考え方から先に押さえると読み取り結果の意味が分かりやすくなります。</p>
+
+<h2>診断したいときのリンク</h2>
+<ul>
+<li><a href="https://hollowpedia.com/tools/disc-check">ゼンゼロ ディスク スコア｜UIDで装備6枚を診断するスコアチェッカー</a> — 展柜のキャラを UID で読み、次に作り直す位置まで絞るツール</li>
+<li><a href="https://hollowpedia.com/articles/drive-disc-guide">ドライバディスク入門</a> — セット効果と厳選の考え方</li>
+<li><a href="https://hollowpedia.com/articles/drive-disc-list">ドライバディスク一覧</a> — 全セットの効果と主ステータスの対応</li>
+<li><a href="https://hollowpedia.com/characters">キャラ一覧</a> — 全 65 キャラの属性・特性から、案を組む対象を選ぶ</li>
+</ul>
+<p>ほかのメモ: <a href="/zzz-data-notes/">ゼンゼロ データメモ（トップ）</a> / <a href="/zzz-data-notes/wengine-memo.html">音動機の選び方メモ</a></p>
+
+<footer>
+<p>非公式ファンサイトです。『ゼンレスゾーンゼロ』は HoYoverse の著作物・商標であり、当ページおよび HoYoverse とは関係ありません。数値の出典は <a href="https://wiki.hoyolab.com/">HoYoWiki</a> です。</p>
+</footer>
+</main>
+</body>
+</html>
